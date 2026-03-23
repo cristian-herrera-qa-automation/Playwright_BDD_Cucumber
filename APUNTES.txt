@@ -1,0 +1,12 @@
+npx bddgen   -- PARA CREAR LA ESTRUCTURA DE PASOS DE LOS .FEATURE
+npx bddgen && npx playwright test -- PARA CREAR LA ESTRUCTURA Y EJECUTARLOS.
+
+
+
+
+
+
+
+
+
+

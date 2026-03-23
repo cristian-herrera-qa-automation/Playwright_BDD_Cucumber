@@ -1,0 +1,22 @@
+{
+  "name": "playwrightcucumber",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "bdd": "npx bddgen",
+    "test": "bddgen && playwright test",
+    "test:ui": "bddgen && playwright test --ui"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.2.3",
+    "playwright-bdd": "^8.4.2"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1"
+  }
+}
