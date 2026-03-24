@@ -1,25 +1,29 @@
 name: 🥒🥒 Playwright Docker CI 🥒🥒
+
 on:
   push:
     branches: [master]
 
 jobs:
   test:
+    timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: 📂 Checkout Repository
+        uses: actions/checkout@v4
 
       - name: 🧪⌚ Build and Run Tests in Docker ⌚🧪
-        # Pasamos los secrets de GitHub al contenedor de Docker
+        # Aquí inyectamos los Secrets de GitHub como variables de entorno del sistema
         env:
           USER_EMAIL: ${{ secrets.USER_EMAIL }}
           USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
           BASE_URL: ${{ secrets.BASE_URL }}
         run: |
           docker compose build
+          # --exit-code-from asegura que si el test falla, el pipeline falle
           docker compose up --exit-code-from playwright-bdd
 
-      - name: 📃✅ Archive production artifacts 📃✅
+      - name: 📃✅ Archive Test Report 📃✅
         if: always()
         uses: actions/upload-artifact@v4
         with:
