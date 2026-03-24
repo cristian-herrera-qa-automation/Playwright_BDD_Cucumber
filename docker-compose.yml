@@ -1,0 +1,10 @@
+services:
+  playwright-bdd:
+    build: .
+    # Mapeamos las variables de entorno para que Docker las reconozca
+    env_file:
+      - .env
+    # Mapeamos la carpeta de reportes para verlos en nuestra PC después de correr
+    volumes:
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results

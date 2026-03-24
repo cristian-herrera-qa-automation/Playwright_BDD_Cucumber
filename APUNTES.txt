@@ -1,12 +1,28 @@
 npx bddgen   -- PARA CREAR LA ESTRUCTURA DE PASOS DE LOS .FEATURE
 npx bddgen && npx playwright test -- PARA CREAR LA ESTRUCTURA Y EJECUTARLOS.
 
+✅
+1. Construir la imagen de Docker :
 
+Si instalas un nuevo paquete con npm install.
 
+Si modificas el Dockerfile.
 
+Si agregas archivos nuevos que Docker necesita "empaquetar" dentro de la imagen.
+Recien volver a ejecutar: docker compose build
 
+🧪
+2. Correr los tests:
+docker compose up
 
+✋🔟
+3. Borrar el contenedor de Docker (volver a ejecutar docker compose up):
+docker compose down   --Borrá el contenedor pero NO LA IMAGEN
+ESTO ES PARA LIBERAR MEMORIA.
 
+🧪✅✋
+4. Para cuando haga cambios en los test , agregue o elimine tests:
+docker compose up --build
 
 
 
