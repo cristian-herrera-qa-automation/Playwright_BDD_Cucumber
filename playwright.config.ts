@@ -28,9 +28,9 @@ export default defineConfig({
     ["list"], // Para ver el progreso en la consola de GitHub
   ],
   use: {
-    trace: "on-first-retry", // Graba un trace (video/pasos) si el test falla
+    trace: "off", // Graba un trace (video/pasos) si el test falla
     screenshot: "only-on-failure", // Saca foto solo si falla
-    video: "retain-on-failure", // Graba video solo si falla
+    video: "off", // Graba video solo si falla
   },
 
   /* Run tests in files in parallel */
