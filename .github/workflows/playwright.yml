@@ -1,7 +1,7 @@
 name: 🥒🥒 Playwright BDD Tests 🥒🥒
 on:
   push:
-    branches: [master]
+    branches: [QA]
 
 jobs:
   test:
